@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventHub | Event Management Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Manage and discover upcoming events with EventHub.">
+</head>
+
+<body>
+    <header class="header">
+        <div class="container header-container">
+            <h1 class="logo">Event<span>Hub</span></h1>
+            <nav class="tabs-nav">
+                <button class="tab-btn" data-target="organizer">Organizer View</button>
+                <button class="tab-btn" data-target="dashboard">Dashboard</button>
+                <button class="tab-btn active" data-target="participant">Participant View</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-content">
+
+        <!-- ORGANIZER VIEW TAB -->
+        <div id="organizer" class="tab-content area-container">
+            <div class="area-header">
+                <span class="area-badge">Organizer View</span>
+                <h2 class="area-title">Event Creation Workspace</h2>
+                <p>Create new events to share with the community.</p>
+            </div>
+
+            <section class="section create-event-section">
+                <div class="section-header">
+                    <h2>Host an Event</h2>
+                </div>
+                <form id="event-form" class="event-form">
+                    <div class="form-group">
+                        <label for="event-title">Event Title</label>
+                        <input type="text" id="event-title" placeholder="e.g. Tech Conference 2026" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="event-date">Date & Time</label>
+                            <input type="datetime-local" id="event-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="event-location">Location</label>
+                            <input type="text" id="event-location" placeholder="e.g. Convention Center or Online"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="event-type">Event Type</label>
+                            <select id="event-type" required>
+                                <option value="open">Open (Auto-approve)</option>
+                                <option value="approval">Approval-based</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="event-capacity">Capacity</label>
+                            <input type="number" id="event-capacity" min="1" placeholder="e.g. 100" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="event-desc">Description</label>
+                        <textarea id="event-desc" rows="4" placeholder="Describe your event..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Publish Event</button>
+                </form>
+            </section>
+
+            <section class="section organizer-events-section">
+                <div class="section-header">
+                    <h2>Published Events</h2>
+                    <p>Events visible to participants and dashboard analytics.</p>
+                </div>
+                <div id="organizer-events-grid" class="events-grid"></div>
+                <div id="organizer-empty" class="empty-state hidden">
+                    <p>No published events yet.</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- DASHBOARD TAB -->
+        <div id="dashboard" class="tab-content area-container">
+            <div class="area-header">
+                <span class="area-badge">Organizer Access</span>
+                <h2 class="area-title">Management Dashboard</h2>
+                <p>Review and act on pending registrations.</p>
+            </div>
+
+            <section class="section dashboard-stats">
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-value" id="stat-events">0</div>
+                        <div class="stat-label">Total Events</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="stat-total-reg">0</div>
+                        <div class="stat-label">Registrations</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value text-success" id="stat-approved">0</div>
+                        <div class="stat-label">Approved</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value text-warning" id="stat-pending">0</div>
+                        <div class="stat-label">Pending</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value text-danger" id="stat-rejected">0</div>
+                        <div class="stat-label">Rejected</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section dashboard-section">
+                <div id="dashboard-list" class="dashboard-list">
+                    <!-- Pending registrations will appear here -->
+                </div>
+
+                <div id="dashboard-empty" class="empty-state hidden">
+                    <p>No pending registrations at the moment.</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- PARTICIPANT VIEW TAB -->
+        <div id="participant" class="tab-content active area-container">
+            <div class="area-header">
+                <span class="area-badge participant-badge">Participant View</span>
+                <h2 class="area-title">Event Listing & Registration</h2>
+                <p>Discover and register for amazing events as a participant.</p>
+            </div>
+
+            <div class="participant-login"
+                style="margin-bottom: 2rem; padding: 1.5rem; background: var(--card-bg); border-radius: var(--radius-lg); border: 1px solid var(--border-color); display: flex; align-items: center; gap: 1rem;">
+                <label for="current-username" style="font-weight: 600;">Your Name:</label>
+                <input type="text" id="current-username" placeholder="Type your name"
+                    style="flex: 1; max-width: 300px;">
+                <span style="color: var(--text-muted); font-size: 0.9rem;">(Required to register)</span>
+            </div>
+
+            <section class="section events-section">
+                <div id="events-grid" class="events-grid">
+                    <!-- Event cards will be dynamically injected here -->
+                </div>
+
+                <div id="empty-state" class="empty-state hidden">
+                    <p>No events found. Be the first to create one!</p>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 EventHub Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="script.js?v=2"></script>
+</body>
+
+</html>
